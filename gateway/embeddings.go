@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // EmbeddingsRequest is the request body for embedding generation.

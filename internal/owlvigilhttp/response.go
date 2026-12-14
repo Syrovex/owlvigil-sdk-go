@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 const (

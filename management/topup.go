@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"net/url"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // TopupPlan describes a top-up plan or amount tier.

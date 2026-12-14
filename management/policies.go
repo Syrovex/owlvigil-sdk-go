@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strconv"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // GatewayPolicy describes policies applied to a gateway key.

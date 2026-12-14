@@ -29,7 +29,7 @@ func TestExampleDirectoriesFindsEveryMainPackage(t *testing.T) {
 	if err != nil {
 		t.Fatalf("exampleDirectories() error = %v", err)
 	}
-	if got, want := len(directories), 16; got != want {
+	if got, want := len(directories), 12; got != want {
 		t.Errorf("exampleDirectories() count = %d, want %d", got, want)
 	}
 	for _, want := range []string{

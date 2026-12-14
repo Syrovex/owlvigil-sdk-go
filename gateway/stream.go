@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/Syrovex/owlvigil_sdk_go/internal/owlvigilhttp"
-	"github.com/Syrovex/owlvigil_sdk_go/internal/sse"
+	"github.com/Syrovex/owlvigil-sdk-go/internal/owlvigilhttp"
+	"github.com/Syrovex/owlvigil-sdk-go/internal/sse"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // StreamEvent is one decoded server-sent event from a Gateway stream.

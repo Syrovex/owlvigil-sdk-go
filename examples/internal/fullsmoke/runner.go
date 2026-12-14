@@ -13,13 +13,11 @@ import (
 	"strings"
 	"time"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/management"
-	oauth2 "github.com/Syrovex/owlvigil_sdk_go/oauth2"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/management"
 )
 
 const (
-	defaultScope             = "workspace:read workspace:write gateway:read gateway:write usage:read billing:read billing:write webhook:read webhook:write profile:read profile:write support:write notifications:read notifications:write invites:read invites:write audit_logs:read teams:read teams:write members:read members:write rbac:read rbac:write financial:read financial:write policies:read policies:write"
 	cleanupTimeout           = 15 * time.Second
 	managementOperationCount = 141
 	maxWebhookRetryAttempts  = 5
@@ -39,24 +37,18 @@ type apiErrorExpectation struct {
 }
 
 type runner struct {
-	ctx          context.Context
-	oauth        *oauth2.Client
-	management   *management.Client
-	accessToken  string
-	refreshToken string
-	clientID     string
-	clientSecret string
-	workspaceID  int64
-	userID       int64
-	writes       bool
-	requireAll   bool
-	steps        []step
+	ctx         context.Context
+	management  *management.Client
+	workspaceID int64
+	userID      int64
+	writes      bool
+	requireAll  bool
+	steps       []step
 }
 
 // Config configures a complete Management SDK smoke run.
 type Config struct {
 	Management *management.Client
-	OAuth      *oauth2.Client
 	Writes     bool
 	RequireAll bool
 }
@@ -66,38 +58,12 @@ func Run(ctx context.Context, cfg Config) error {
 	if cfg.Management == nil {
 		return errors.New("full smoke Management client is required")
 	}
-	if cfg.OAuth == nil {
-		return errors.New("full smoke OAuth client is required")
-	}
-	clientID := os.Getenv("OWLVIGIL_CLIENT_ID")
-	clientSecret := os.Getenv("OWLVIGIL_CLIENT_SECRET")
-	accessToken := os.Getenv("OWLVIGIL_ACCESS_TOKEN")
-	refreshToken := os.Getenv("OWLVIGIL_REFRESH_TOKEN")
-	scope := envDefault("OWLVIGIL_SCOPE", defaultScope)
-
-	if oauthEnabled(accessToken, clientID, clientSecret) && accessToken == "" {
-		token, err := cfg.OAuth.ClientCredentials(ctx, oauth2.ClientCredentialsRequest{
-			ClientID:     clientID,
-			ClientSecret: clientSecret,
-			Scopes:       strings.Fields(scope),
-		})
-		if err != nil {
-			return fmt.Errorf("client_credentials: %w", err)
-		}
-		accessToken = token.AccessToken
-		fmt.Printf("client_credentials: ok token_type=%s expires_in=%d scope=%q access_token=%s\n", token.TokenType, token.ExpiresIn, token.Scope, maskToken(accessToken))
-	}
 
 	r := &runner{
-		ctx:          ctx,
-		oauth:        cfg.OAuth,
-		management:   cfg.Management,
-		accessToken:  accessToken,
-		refreshToken: refreshToken,
-		clientID:     clientID,
-		clientSecret: clientSecret,
-		writes:       cfg.Writes,
-		requireAll:   cfg.RequireAll,
+		ctx:        ctx,
+		management: cfg.Management,
+		writes:     cfg.Writes,
+		requireAll: cfg.RequireAll,
 	}
 	r.runAll()
 	r.print()
@@ -108,7 +74,6 @@ func Run(ctx context.Context, cfg Config) error {
 }
 
 func (r *runner) runAll() {
-	r.runOAuth()
 	r.runUserAndWorkspace()
 	r.runWorkspaceAccess()
 	r.runGateway()
@@ -116,39 +81,6 @@ func (r *runner) runAll() {
 	r.runFinancial()
 	r.runPolicies()
 	r.runWebhooks()
-}
-
-func (r *runner) runOAuth() {
-	if !oauthEnabled(r.accessToken, r.clientID, r.clientSecret) {
-		r.skip("oauth token", "POST /oauth/token", "OAuth credentials are not configured")
-		r.skip("oauth userinfo", "GET /oauth/userinfo", "OAuth credentials are not configured")
-		r.skip("oauth refresh", "POST /oauth/token/refresh", "OAuth credentials are not configured")
-		r.skip("oauth revoke", "POST /oauth/revoke", "OAuth credentials are not configured")
-		r.skip("oauth authorize", "GET /oauth/authorize", "browser/dashboard-login flow is covered by examples/oauth2-callback-server")
-		return
-	}
-	r.pass("oauth token", "POST /oauth/token")
-	r.call("oauth userinfo", "GET /oauth/userinfo", func() error {
-		info, err := r.oauth.UserInfo(r.ctx, r.accessToken)
-		if err == nil && info.Subject == "" {
-			return errors.New("userinfo subject is empty")
-		}
-		return err
-	})
-	if r.refreshToken == "" {
-		r.skip("oauth refresh", "POST /oauth/token/refresh", "set OWLVIGIL_REFRESH_TOKEN from an authorization_code flow")
-	} else {
-		r.call("oauth refresh", "POST /oauth/token/refresh", func() error {
-			_, err := r.oauth.Refresh(r.ctx, oauth2.RefreshTokenRequest{
-				ClientID:     r.clientID,
-				ClientSecret: r.clientSecret,
-				RefreshToken: r.refreshToken,
-			})
-			return err
-		})
-	}
-	r.skip("oauth revoke", "POST /oauth/revoke", "not exercised by default; set up a disposable token before revocation testing")
-	r.skip("oauth authorize", "GET /oauth/authorize", "browser/dashboard-login flow is covered by examples/oauth2-callback-server")
 }
 
 func (r *runner) runUserAndWorkspace() {

@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"net/url"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // Model describes a Gateway model.
@@ -21,10 +21,24 @@ type ModelsResponse struct {
 	Data   []Model `json:"data"`
 }
 
+// ModelsOptions configures optional query parameters for model directory reads.
+type ModelsOptions struct {
+	Include string
+}
+
 // ListModels calls GET /v1/models.
 func (c *Client) ListModels(ctx context.Context, opts ...owlvigil.RequestOption) (*ModelsResponse, *owlvigil.ResponseMeta, error) {
+	return c.ListModelsWithOptions(ctx, ModelsOptions{}, opts...)
+}
+
+// ListModelsWithOptions calls GET /v1/models with optional query parameters.
+func (c *Client) ListModelsWithOptions(ctx context.Context, queryOpts ModelsOptions, opts ...owlvigil.RequestOption) (*ModelsResponse, *owlvigil.ResponseMeta, error) {
+	var query url.Values
+	if queryOpts.Include != "" {
+		query = url.Values{"include": {queryOpts.Include}}
+	}
 	var out ModelsResponse
-	meta, err := c.http.Do(ctx, http.MethodGet, "/v1/models", nil, nil, &out, opts...)
+	meta, err := c.http.Do(ctx, http.MethodGet, "/v1/models", query, nil, &out, opts...)
 	if err != nil {
 		return nil, meta, err
 	}
@@ -33,8 +47,17 @@ func (c *Client) ListModels(ctx context.Context, opts ...owlvigil.RequestOption)
 
 // GetModel calls GET /v1/models/{model}.
 func (c *Client) GetModel(ctx context.Context, model string, opts ...owlvigil.RequestOption) (*Model, *owlvigil.ResponseMeta, error) {
+	return c.GetModelWithOptions(ctx, model, ModelsOptions{}, opts...)
+}
+
+// GetModelWithOptions calls GET /v1/models/{model} with optional query parameters.
+func (c *Client) GetModelWithOptions(ctx context.Context, model string, queryOpts ModelsOptions, opts ...owlvigil.RequestOption) (*Model, *owlvigil.ResponseMeta, error) {
+	var query url.Values
+	if queryOpts.Include != "" {
+		query = url.Values{"include": {queryOpts.Include}}
+	}
 	var out Model
-	meta, err := c.http.Do(ctx, http.MethodGet, "/v1/models/"+url.PathEscape(model), nil, nil, &out, opts...)
+	meta, err := c.http.Do(ctx, http.MethodGet, "/v1/models/"+url.PathEscape(model), query, nil, &out, opts...)
 	if err != nil {
 		return nil, meta, err
 	}

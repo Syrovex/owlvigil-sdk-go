@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strconv"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // Workspace describes an OwlVigil workspace visible to the user.

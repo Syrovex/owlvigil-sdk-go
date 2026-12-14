@@ -7,11 +7,10 @@ import (
 	"strings"
 	"time"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/examples/internal/envfile"
-	"github.com/Syrovex/owlvigil_sdk_go/examples/internal/fullsmoke"
-	"github.com/Syrovex/owlvigil_sdk_go/management"
-	oauth2 "github.com/Syrovex/owlvigil_sdk_go/oauth2"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/examples/internal/envfile"
+	"github.com/Syrovex/owlvigil-sdk-go/examples/internal/fullsmoke"
+	"github.com/Syrovex/owlvigil-sdk-go/management"
 )
 
 func main() {
@@ -32,11 +31,9 @@ func main() {
 		owlvigil.WithAPIKey(apiKey),
 		owlvigil.WithoutRetry(),
 	)
-	oauthClient := oauth2.NewClient(owlvigil.WithEnvironment(environment))
 
 	if err := fullsmoke.Run(ctx, fullsmoke.Config{
 		Management: managementClient,
-		OAuth:      oauthClient,
 		Writes:     smokeEnabled(os.Getenv("OWLVIGIL_SMOKE_WRITES")),
 		RequireAll: smokeEnabled(os.Getenv("OWLVIGIL_SMOKE_REQUIRE_ALL")),
 	}); err != nil {
@@ -46,8 +43,6 @@ func main() {
 
 func smokeEnvironment(value string) owlvigil.Environment {
 	switch strings.ToLower(strings.TrimSpace(value)) {
-	case "staging":
-		return owlvigil.EnvironmentStaging
 	case "local":
 		return owlvigil.EnvironmentLocal
 	default:

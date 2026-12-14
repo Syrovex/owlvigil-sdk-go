@@ -10,7 +10,7 @@ upgrade to the newest available version before reporting a problem.
 Do not open a public issue for a suspected vulnerability. Use GitHub private
 vulnerability reporting at:
 
-<https://github.com/Syrovex/owlvigil_sdk_go/security/advisories/new>
+<https://github.com/Syrovex/owlvigil-sdk-go/security/advisories/new>
 
 Include the affected SDK version, impacted package or method, reproduction
 steps, and any relevant request IDs. Remove API keys, access tokens, webhook

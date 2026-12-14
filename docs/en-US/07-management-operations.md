@@ -151,7 +151,7 @@ handling quota, authorization, and rate-limit failures.
 
 Billing combines read-only catalog and status operations with payment mutations that can create external financial effects. Use [Financial governance](07-management-operations.md#financial-governance) for budgets and spend limits; use this page for plans, subscriptions, top-ups, payment methods, orders, invoices, and billing details.
 
-Field-level signatures are published in the [management package documentation](https://pkg.go.dev/github.com/Syrovex/owlvigil_sdk_go/management). Do not copy fields from an older SDK version: the current subscription contract uses names such as `SubscriptionStatus`, `SubscriptionTier`, and `SubscriptionCancelAtPeriodEnd`; legacy aliases remain only for source compatibility.
+Field-level signatures are published in the [management package documentation](https://pkg.go.dev/github.com/Syrovex/owlvigil-sdk-go/management). Do not copy fields from an older SDK version: the current subscription contract uses names such as `SubscriptionStatus`, `SubscriptionTier`, and `SubscriptionCancelAtPeriodEnd`; legacy aliases remain only for source compatibility.
 
 ### Read-only starting points
 

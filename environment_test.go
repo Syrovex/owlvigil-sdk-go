@@ -6,8 +6,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/gateway"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/gateway"
 )
 
 func TestWithEnvironment(t *testing.T) {
@@ -26,12 +26,6 @@ func TestWithEnvironment(t *testing.T) {
 			want:        "https://gateway.owlvigil.com",
 		},
 		{
-			name:        "gateway staging",
-			baseURL:     owlvigil.DefaultGatewayBaseURL,
-			environment: owlvigil.EnvironmentStaging,
-			want:        "https://staginggateway.owlvigil.com",
-		},
-		{
 			name:        "gateway local",
 			baseURL:     owlvigil.DefaultGatewayBaseURL,
 			environment: owlvigil.EnvironmentLocal,
@@ -44,34 +38,10 @@ func TestWithEnvironment(t *testing.T) {
 			want:        "https://api.owlvigil.com/v1",
 		},
 		{
-			name:        "management staging",
-			baseURL:     owlvigil.DefaultManagementBaseURL,
-			environment: owlvigil.EnvironmentStaging,
-			want:        "https://stagingapi.owlvigil.com/v1",
-		},
-		{
 			name:        "management local",
 			baseURL:     owlvigil.DefaultManagementBaseURL,
 			environment: owlvigil.EnvironmentLocal,
 			want:        "http://localhost:8081/v1",
-		},
-		{
-			name:        "oauth production",
-			baseURL:     owlvigil.DefaultOAuthBaseURL,
-			environment: owlvigil.EnvironmentProduction,
-			want:        "https://open.owlvigil.com",
-		},
-		{
-			name:        "oauth staging",
-			baseURL:     owlvigil.DefaultOAuthBaseURL,
-			environment: owlvigil.EnvironmentStaging,
-			want:        "https://stagingapi.owlvigil.com",
-		},
-		{
-			name:        "oauth local",
-			baseURL:     owlvigil.DefaultOAuthBaseURL,
-			environment: owlvigil.EnvironmentLocal,
-			want:        "http://localhost:8081",
 		},
 	}
 
@@ -102,12 +72,6 @@ func TestWithEnvironmentFromEnv(t *testing.T) {
 			baseURL: owlvigil.DefaultGatewayBaseURL,
 			envVar:  "",
 			want:    "https://gateway.owlvigil.com",
-		},
-		{
-			name:    "staging env",
-			baseURL: owlvigil.DefaultGatewayBaseURL,
-			envVar:  "staging",
-			want:    "https://staginggateway.owlvigil.com",
 		},
 		{
 			name:    "local env",
@@ -148,9 +112,9 @@ func TestEnvironmentWithBaseURL(t *testing.T) {
 	config := owlvigil.DefaultConfig(owlvigil.DefaultGatewayBaseURL)
 
 	// Apply environment first
-	owlvigil.WithEnvironment(owlvigil.EnvironmentStaging)(&config)
-	if config.BaseURL != "https://staginggateway.owlvigil.com" {
-		t.Errorf("After WithEnvironment, BaseURL = %v, want %v", config.BaseURL, "https://staginggateway.owlvigil.com")
+	owlvigil.WithEnvironment(owlvigil.EnvironmentLocal)(&config)
+	if config.BaseURL != "http://localhost:8080" {
+		t.Errorf("After WithEnvironment, BaseURL = %v, want %v", config.BaseURL, "http://localhost:8080")
 	}
 
 	// Apply custom BaseURL (should override)

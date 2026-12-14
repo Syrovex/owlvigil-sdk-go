@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strconv"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // GatewayKey describes a Gateway key managed through the Management API.

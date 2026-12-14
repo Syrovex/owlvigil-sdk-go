@@ -1,3 +1,3 @@
-module github.com/Syrovex/owlvigil_sdk_go
+module github.com/Syrovex/owlvigil-sdk-go
 
 go 1.25.12

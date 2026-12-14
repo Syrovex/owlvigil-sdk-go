@@ -25,7 +25,7 @@ Install:
 
 <!-- evidence: go.mod, examples/compile_test.go -->
 ```bash
-go get github.com/Syrovex/owlvigil_sdk_go
+go get github.com/Syrovex/owlvigil-sdk-go
 ```
 
 Gateway calls go to `https://gateway.owlvigil.com` and use Gateway keys:

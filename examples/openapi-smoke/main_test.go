@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 func TestSmokeEnvironment(t *testing.T) {
@@ -13,7 +13,6 @@ func TestSmokeEnvironment(t *testing.T) {
 	}{
 		{value: "", want: owlvigil.EnvironmentProduction},
 		{value: "production", want: owlvigil.EnvironmentProduction},
-		{value: "staging", want: owlvigil.EnvironmentStaging},
 		{value: "local", want: owlvigil.EnvironmentLocal},
 	}
 	for _, tt := range tests {

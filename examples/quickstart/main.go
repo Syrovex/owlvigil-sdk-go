@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/gateway"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/gateway"
 )
 
 func main() {

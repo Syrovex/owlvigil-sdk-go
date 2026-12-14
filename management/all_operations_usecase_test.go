@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/management"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/management"
 )
 
 // executableManagementUseCase binds one published Management API operation to

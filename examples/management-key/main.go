@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/examples/internal/envfile"
-	"github.com/Syrovex/owlvigil_sdk_go/management"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/examples/internal/envfile"
+	"github.com/Syrovex/owlvigil-sdk-go/management"
 )
 
 func main() {

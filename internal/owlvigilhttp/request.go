@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // Client is the shared HTTP client used by public SDK packages.

@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strconv"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // RequestLog describes a Gateway request log entry.
@@ -21,10 +21,14 @@ type RequestLog struct {
 	ProviderSource string  `json:"provider_source"`
 	Model          string  `json:"model"`
 	Format         string  `json:"format,omitempty"`
-	Status         string  `json:"status"`
-	StatusCode     int     `json:"status_code"`
-	LatencyMS      *int64  `json:"latency_ms"`
-	InputTokens    int64   `json:"input_tokens"`
+	Status            string   `json:"status"`
+	StatusCode        int      `json:"status_code"`
+	LatencyMS         *int64   `json:"latency_ms"`
+	TTFTMS            *int64   `json:"ttft_ms,omitempty"`
+	GatewayOverheadMS *int64   `json:"gateway_overhead_ms,omitempty"`
+	UpstreamLatencyMS *int64   `json:"upstream_latency_ms,omitempty"`
+	TokensPerSecond   *float64 `json:"tokens_per_second,omitempty"`
+	InputTokens       int64    `json:"input_tokens"`
 	OutputTokens   int64   `json:"output_tokens"`
 	TotalTokens    int64   `json:"total_tokens"`
 	TotalCost      float64 `json:"total_cost"`

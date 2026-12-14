@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strconv"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // Provider describes an upstream model provider configured for a workspace.

@@ -102,7 +102,7 @@ an access change with support.
 
 ## Teams and Members
 
-Teams, members, invitations, roles, and permission overrides are workspace-scoped Management resources. This page is a task map; [Access control](06-management-access-and-keys.md#access-control) contains the operational rules and [Go package documentation](https://pkg.go.dev/github.com/Syrovex/owlvigil_sdk_go/management) is the field-level reference.
+Teams, members, invitations, roles, and permission overrides are workspace-scoped Management resources. This page is a task map; [Access control](06-management-access-and-keys.md#access-control) contains the operational rules and [Go package documentation](https://pkg.go.dev/github.com/Syrovex/owlvigil-sdk-go/management) is the field-level reference.
 
 ### Current resource model
 

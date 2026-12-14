@@ -1,7 +1,7 @@
 # owlvigil-go
 
-[![CI](https://github.com/Syrovex/owlvigil_sdk_go/actions/workflows/test.yml/badge.svg)](https://github.com/Syrovex/owlvigil_sdk_go/actions/workflows/test.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/Syrovex/owlvigil_sdk_go.svg)](https://pkg.go.dev/github.com/Syrovex/owlvigil_sdk_go)
+[![CI](https://github.com/Syrovex/owlvigil-sdk-go/actions/workflows/test.yml/badge.svg)](https://github.com/Syrovex/owlvigil-sdk-go/actions/workflows/test.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Syrovex/owlvigil-sdk-go.svg)](https://pkg.go.dev/github.com/Syrovex/owlvigil-sdk-go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Go SDK for OwlVigil Gateway model calls and Open API management workflows.
@@ -14,7 +14,7 @@ Gateway model calls use `https://gateway.owlvigil.com` with a Gateway key. OpenA
 
 <!-- evidence: go.mod, .env.example, scripts/check-docs.sh -->
 ```bash
-go get github.com/Syrovex/owlvigil_sdk_go
+go get github.com/Syrovex/owlvigil-sdk-go
 ```
 
 ## Run examples

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Syrovex/owlvigil_sdk_go/webhook"
+	"github.com/Syrovex/owlvigil-sdk-go/webhook"
 )
 
 func TestVerifySignature(t *testing.T) {

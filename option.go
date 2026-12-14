@@ -17,8 +17,6 @@ const (
 	DefaultGatewayBaseURL = "https://gateway.owlvigil.com"
 	// DefaultManagementBaseURL is the production Management API base URL.
 	DefaultManagementBaseURL = "https://api.owlvigil.com/v1"
-	// DefaultOAuthBaseURL is the production OAuth API base URL.
-	DefaultOAuthBaseURL = "https://open.owlvigil.com"
 	// DefaultHTTPTimeout is the default timeout for SDK HTTP requests.
 	DefaultHTTPTimeout = 60 * time.Second
 )
@@ -29,9 +27,6 @@ type Environment string
 const (
 	// EnvironmentProduction is the production environment (default).
 	EnvironmentProduction Environment = "production"
-
-	// EnvironmentStaging is the staging environment for testing.
-	EnvironmentStaging Environment = "staging"
 
 	// EnvironmentLocal is the local development environment.
 	EnvironmentLocal Environment = "local"
@@ -93,22 +88,14 @@ func WithBaseURL(baseURL string) Option {
 //
 // Supported environments:
 //   - EnvironmentProduction (default): Production environment
-//   - EnvironmentStaging: Staging environment for testing
 //   - EnvironmentLocal: Local development environment
-//
-// Example:
-//
-//	client := management.NewClient(
-//	    owlvigil.WithEnvironment(owlvigil.EnvironmentStaging),
-//	    owlvigil.WithAccessToken(token),
-//	)
 //
 // Note: WithEnvironment modifies the BaseURL. If you also use WithBaseURL,
 // call WithEnvironment first, or WithBaseURL will override the environment setting.
 func WithEnvironment(env Environment) Option {
 	return func(c *Config) {
 		switch env {
-		case EnvironmentProduction, EnvironmentStaging, EnvironmentLocal:
+		case EnvironmentProduction, EnvironmentLocal:
 			c.invalidEnvironment = ""
 		default:
 			c.invalidEnvironment = env
@@ -119,8 +106,6 @@ func WithEnvironment(env Environment) Option {
 			return
 		}
 		switch env {
-		case EnvironmentStaging:
-			c.BaseURL = convertToStagingURL(c.BaseURL)
 		case EnvironmentLocal:
 			c.BaseURL = convertToLocalURL(c.BaseURL)
 		case EnvironmentProduction:
@@ -133,18 +118,7 @@ func WithEnvironment(env Environment) Option {
 //
 // Valid values:
 //   - "production" or empty: Production environment (default)
-//   - "staging": Staging environment
 //   - "local": Local development environment
-//
-// Example:
-//
-//	// Set environment variable
-//	// export OWLVIGIL_ENV=staging
-//
-//	client := management.NewClient(
-//	    owlvigil.WithEnvironmentFromEnv(),
-//	    owlvigil.WithAccessToken(os.Getenv("OWLVIGIL_ACCESS_TOKEN")),
-//	)
 func WithEnvironmentFromEnv() Option {
 	env := os.Getenv("OWLVIGIL_ENV")
 	if env == "" {
@@ -153,67 +127,26 @@ func WithEnvironmentFromEnv() Option {
 	return WithEnvironment(Environment(env))
 }
 
-// convertToStagingURL converts a production URL to staging URL.
-func convertToStagingURL(prodURL string) string {
-	// Parse and validate URL structure
-	u, err := url.Parse(prodURL)
-	if err != nil {
-		// Fallback to string replacement if parsing fails
-		url := strings.Replace(prodURL, "gateway.owlvigil.com", "staginggateway.owlvigil.com", 1)
-		url = strings.Replace(url, "api.owlvigil.com", "stagingapi.owlvigil.com", 1)
-		url = strings.Replace(url, "open.owlvigil.com", "stagingapi.owlvigil.com", 1)
-		return url
-	}
-
-	// Replace host if it matches known production hosts
-	switch u.Host {
-	case "gateway.owlvigil.com":
-		u.Host = "staginggateway.owlvigil.com"
-	case "api.owlvigil.com":
-		u.Host = "stagingapi.owlvigil.com"
-	case "open.owlvigil.com":
-		u.Host = "stagingapi.owlvigil.com"
-	}
-	return u.String()
-}
-
 // convertToLocalURL converts a production URL to local development URL.
 func convertToLocalURL(prodURL string) string {
-	// Parse URL to determine service type
 	u, err := url.Parse(prodURL)
 	if err != nil {
-		// Fallback: check string patterns
-		if strings.Contains(prodURL, "/v1") {
+		if strings.Contains(prodURL, "/v1") || strings.Contains(prodURL, "api.owlvigil.com") {
 			return "http://localhost:8081/v1"
-		}
-		if strings.Contains(prodURL, "gateway.owlvigil.com") {
-			return "http://localhost:8080"
-		} else if strings.Contains(prodURL, "api.owlvigil.com") {
-			return "http://localhost:8081/v1"
-		} else if strings.Contains(prodURL, "open.owlvigil.com") {
-			return "http://localhost:8081"
 		}
 		return "http://localhost:8080"
 	}
 
-	// Management APIs use the /v1 base path and a distinct local port.
 	if strings.HasPrefix(u.Path, "/v1") {
 		return "http://localhost:8081/v1"
 	}
 
-	// Determine service based on host
 	switch u.Host {
-	case "gateway.owlvigil.com", "staginggateway.owlvigil.com":
-		// Gateway API
+	case "gateway.owlvigil.com":
 		return "http://localhost:8080"
 	case "api.owlvigil.com":
-		// Management API
 		return "http://localhost:8081/v1"
-	case "open.owlvigil.com", "stagingapi.owlvigil.com":
-		// Management/OAuth API
-		return "http://localhost:8081"
 	default:
-		// Unknown host, default to gateway
 		return "http://localhost:8080"
 	}
 }

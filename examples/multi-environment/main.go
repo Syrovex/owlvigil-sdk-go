@@ -6,9 +6,9 @@ import (
 	"log"
 	"os"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/examples/internal/envfile"
-	"github.com/Syrovex/owlvigil_sdk_go/management"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/examples/internal/envfile"
+	"github.com/Syrovex/owlvigil-sdk-go/management"
 )
 
 func main() {
@@ -24,15 +24,7 @@ func main() {
 	)
 	fmt.Printf("Base URL: %s\n\n", prodClient.BaseURL())
 
-	// Example 2: Staging environment
-	fmt.Println("=== Staging Environment ===")
-	stagingClient := management.NewClient(
-		owlvigil.WithEnvironment(owlvigil.EnvironmentStaging),
-		owlvigil.WithAPIKey(os.Getenv("OWLVIGIL_STAGING_API_KEY")),
-	)
-	fmt.Printf("Base URL: %s\n\n", stagingClient.BaseURL())
-
-	// Example 3: Local development environment
+	// Example 2: Local development environment
 	fmt.Println("=== Local Development Environment ===")
 	localClient := management.NewClient(
 		owlvigil.WithEnvironment(owlvigil.EnvironmentLocal),
@@ -40,9 +32,9 @@ func main() {
 	)
 	fmt.Printf("Base URL: %s\n\n", localClient.BaseURL())
 
-	// Example 4: Using environment variable
+	// Example 3: Using environment variable
 	fmt.Println("=== Environment from OWLVIGIL_ENV ===")
-	// Set: export OWLVIGIL_ENV=staging
+	// Set: export OWLVIGIL_ENV=local
 	envClient := management.NewClient(
 		owlvigil.WithEnvironmentFromEnv(),
 		owlvigil.WithAPIKey(os.Getenv("OWLVIGIL_API_KEY")),
@@ -50,14 +42,14 @@ func main() {
 	fmt.Printf("Base URL: %s\n", envClient.BaseURL())
 	fmt.Printf("OWLVIGIL_ENV: %s\n\n", os.Getenv("OWLVIGIL_ENV"))
 
-	// Example 5: Test API call in staging (if an API key is available)
-	if stagingAPIKey := os.Getenv("OWLVIGIL_STAGING_API_KEY"); stagingAPIKey != "" {
-		fmt.Println("=== Testing Staging API Call ===")
-		workspaces, _, err := stagingClient.ListWorkspaces(ctx, management.ListOptions{Limit: 5})
+	// Example 4: Test API call (if an API key is available)
+	if apiKey := os.Getenv("OWLVIGIL_API_KEY"); apiKey != "" {
+		fmt.Println("=== Testing API Call ===")
+		workspaces, _, err := prodClient.ListWorkspaces(ctx, management.ListOptions{Limit: 5})
 		if err != nil {
-			log.Printf("Staging API call failed: %v\n", err)
+			log.Printf("API call failed: %v\n", err)
 		} else {
-			fmt.Printf("Found %d workspaces in staging environment\n", len(workspaces.Items))
+			fmt.Printf("Found %d workspaces\n", len(workspaces.Items))
 		}
 	}
 }

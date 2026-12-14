@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"strconv"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // AutoChargePaymentMethod describes the card used for automatic charges.

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"net/url"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 // OrderListOptions filters and paginates billing orders and top-ups.

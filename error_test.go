@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
 )
 
 func TestAPIErrorError(t *testing.T) {

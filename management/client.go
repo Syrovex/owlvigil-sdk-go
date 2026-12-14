@@ -1,8 +1,8 @@
 package management
 
 import (
-	owlvigil "github.com/Syrovex/owlvigil_sdk_go"
-	"github.com/Syrovex/owlvigil_sdk_go/internal/owlvigilhttp"
+	owlvigil "github.com/Syrovex/owlvigil-sdk-go"
+	"github.com/Syrovex/owlvigil-sdk-go/internal/owlvigilhttp"
 )
 
 // Client calls OwlVigil OpenAPI Management endpoints on api.owlvigil.com by default.
